@@ -10,18 +10,19 @@ is never overwritten.
 import shutil
 import subprocess
 import sys
-from datetime import date
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).parent
 TEMPLATE = ROOT / "template.py"
+AOC_TZ = timezone(timedelta(hours=-5)) # Puzzles unlock at midnight US Eastern
 
 
 def main():
     if len(sys.argv) == 3:
         year, day = int(sys.argv[1]), int(sys.argv[2])
     elif len(sys.argv) == 1:
-        today = date.today()
+        today = datetime.now(AOC_TZ)
         year, day = today.year, today.day
     else:
         sys.exit(__doc__)
